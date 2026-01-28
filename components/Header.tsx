@@ -21,16 +21,15 @@ export default function Header() {
 
   const navItems = [
     { name: 'Home', href: '#home' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Voice AI Solutions', href: '#solutions' },
-    { name: 'Services', href: '#services' },
+    { name: 'Solutions', href: '#solutions' },
+    { name: 'Team', href: '#team' },
     { name: 'Contact', href: '#contact' },
   ]
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
+          ? 'bg-slate-900/95 backdrop-blur-md shadow-lg border-b border-white/10'
           : 'bg-transparent'
         }`}
     >
@@ -49,8 +48,8 @@ export default function Header() {
               <div className="absolute inset-0 rounded-full blur-md opacity-0 transition-opacity" />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold text-gray-900">Kodryx AI</span>
-              <span className="text-xs text-primary-600 font-medium">Innovation Lab</span>
+              <span className="text-xl font-bold text-white">Kodryx AI</span>
+              <span className="text-xs text-primary-400 font-medium">Innovation Lab</span>
             </div>
           </Link>
 
@@ -60,15 +59,15 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group"
+                className="text-gray-300 hover:text-white font-medium transition-colors relative group"
               >
                 {item.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-400 group-hover:w-full transition-all duration-300" />
               </Link>
             ))}
             <Link
               href="#contact"
-              className="bg-primary-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition-colors shadow-lg hover:shadow-xl"
+              className="bg-gradient-to-r from-primary-500 to-blue-500 text-white px-6 py-2.5 rounded-lg font-medium hover:shadow-lg transition-all shadow-lg"
             >
               Get Started
             </Link>
@@ -77,7 +76,7 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-gray-700 hover:text-primary-600 transition-colors"
+            className="lg:hidden p-2 text-gray-300 hover:text-white transition-colors"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -99,7 +98,7 @@ export default function Header() {
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-gray-700 hover:text-primary-600 font-medium transition-colors py-2"
+                    className="block text-gray-300 hover:text-white font-medium transition-colors py-2"
                   >
                     {item.name}
                   </Link>
@@ -107,7 +106,7 @@ export default function Header() {
                 <Link
                   href="#contact"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block bg-primary-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition-colors text-center"
+                  className="block bg-gradient-to-r from-primary-500 to-blue-500 text-white px-6 py-2.5 rounded-lg font-medium hover:shadow-lg transition-all text-center"
                 >
                   Get Started
                 </Link>

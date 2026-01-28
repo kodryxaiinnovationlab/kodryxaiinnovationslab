@@ -8,15 +8,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   const footerLinks = {
-    products: [
-      { name: 'Agent Call Flow System', href: '#solutions' },
-      { name: 'Lead Qualification', href: '#solutions' },
-      { name: 'Hotel Maintenance Assistants', href: '#solutions' },
-      { name: 'Dental AI Receptionist', href: '#solutions' },
+    solutions: [
+      { name: 'Voice AI Agents', href: '/solutions/voice-ai' },
+      { name: 'Vision AI Agents', href: '/solutions/vision-ai' },
     ],
     company: [
-      { name: 'About Us', href: '#about' },
-      { name: 'Services', href: '#services' },
+      { name: 'About Us', href: '#team' },
       { name: 'Careers', href: '#contact' },
       { name: 'Contact', href: '#contact' },
     ],
@@ -28,7 +25,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="bg-slate-950 border-t border-white/10 text-gray-300">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Column */}
@@ -36,16 +33,16 @@ export default function Footer() {
             <Link href="/" className="flex items-center space-x-2 group">
               <Image src="/images/footer-logo.png" alt="Kodryx AI Logo" width={100} height={100} className="group-hover:opacity-80 transition-opacity" />
             </Link>
-            <p className="text-sm text-gray-400 space-x-2">
-              Building the future with intelligent voice AI agents. Practical AI solutions for enterprise productivity.
+            <p className="text-sm text-gray-400">
+              AI-enabled organization transforming businesses with intelligent automation and document intelligence solutions.
             </p>
           </div>
 
-          {/* Products */}
+          {/* Solutions */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Products</h3>
+            <h3 className="text-white font-semibold mb-4">Solutions</h3>
             <ul className="space-y-2">
-              {footerLinks.products.map((link) => (
+              {footerLinks.solutions.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -108,7 +105,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-gray-400">
             © {currentYear} Kodryx AI Innovation Lab. All rights reserved.
           </p>

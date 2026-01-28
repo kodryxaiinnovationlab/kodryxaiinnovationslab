@@ -11,9 +11,9 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'Kodryx AI Innovation Lab - Voice AI Agents',
-  description: 'Kodryx AI Innovation Lab - Building the future with intelligent voice AI agents. Practical AI solutions for enterprise productivity.',
-  keywords: 'Voice AI, AI Agents, Voice Automation, AI Innovation, Kodryx',
+  title: 'Kodryx AI Innovation Lab - AI Solutions for Enterprise Transformation',
+  description: 'Kodryx AI Innovation Lab - AI-enabled organization offering Voice AI Agents and Vision AI solutions. Transform your business with intelligent automation and document intelligence.',
+  keywords: 'AI Innovation, Voice AI Agents, Vision AI, OCR, Document Intelligence, AI Automation, Enterprise AI',
 }
 
 export default function RootLayout({

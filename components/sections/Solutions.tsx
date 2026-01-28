@@ -1,210 +1,245 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Phone, Headphones, Bot, MessageSquare, Clock, Shield } from 'lucide-react'
+import {
+  Mic,
+  Eye,
+  ArrowRight,
+  Zap,
+  Shield,
+  Clock,
+  Headphones,
+  Bot,
+} from 'lucide-react'
+import Link from 'next/link'
+
+/* ----------------------------------
+   EXTRA VOICE AI USE CASES (DATA ONLY)
+-----------------------------------*/
+const voiceUseCases = [
+  {
+    icon: Mic,
+    title: 'AI Call Handling',
+    description: 'Automated voice agents for inbound and outbound customer calls.',
+    whatItDoes: [
+      'Handles customer calls automatically',
+      'Collects names, emails, and details accurately',
+      'Guides callers through service options',
+      'Responds naturally based on the caller’s last message',
+      'Transfers calls to specialists when needed',
+    ],
+    whyBest: [
+      'Reduces workload on human agents',
+      'Provides consistent, professional responses',
+      'Improves customer experience and call efficiency',
+      'Scales easily with growing call volume',
+    ],
+  },
+  {
+    icon: Headphones,
+    title: 'Lead Qualification',
+    description:
+      'An intelligent voice agent that qualifies leads for Insurance, Mortgage, and Real Estate.',
+    whatItDoes: [
+      'Talks to customers in a human-like voice',
+      'Identifies customer intent',
+      'Asks relevant qualification questions',
+      'Collects budget and requirements',
+      'Schedules follow-ups automatically',
+    ],
+    whyBest: [
+      'Improves lead quality',
+      'Increases conversions',
+      'Works 24/7',
+      'Scales instantly',
+    ],
+  },
+  {
+    icon: Bot,
+    title: 'Hotel Maintenance Assistant',
+    description:
+      'AI assistant that automates hotel maintenance requests with multilingual support.',
+    whatItDoes: [
+      'Greets guests and logs maintenance issues',
+      'Confirms problems and creates service tickets',
+      'Notifies technicians instantly',
+      'Supports multilingual conversations',
+      'Maintains professional tone',
+    ],
+    whyBest: [
+      'Cuts operational costs',
+      'Boosts guest satisfaction',
+      'Ensures faster resolution',
+      'Works 24/7',
+    ],
+  },
+]
+
+/* ----------------------------------
+   MAIN SOLUTIONS
+-----------------------------------*/
+const solutions = [
+  {
+    id: 'voice-ai',
+    title: 'AI Voice Agents',
+    shortDesc: 'Intelligent voice automation for customer interaction',
+    description:
+      'Deploy intelligent voice agents that understand natural language, handle complex conversations, and provide 24/7 customer support.',
+    features: [
+      'Natural language understanding',
+      '24/7 Availability',
+      'Multi-language support',
+      'Real-time sentiment analysis',
+      'Enterprise security',
+    ],
+    icon: Mic,
+    gradient: 'from-blue-500 to-primary-500',
+    href: '/solutions/voice-ai',
+    stats: {
+      deployed: '60+',
+      uptime: '99.9%',
+    },
+  },
+  {
+    id: 'vision-ai',
+    title: 'AI Vision Agents',
+    shortDesc: 'Document intelligence with OCR and fraud prevention',
+    description:
+      'Transform documents into intelligent digital assets using advanced OCR and image recognition.',
+    features: [
+      'Advanced OCR',
+      'Document verification',
+      'Fraud detection',
+      'Deepfake prevention',
+      'Compliance ready',
+    ],
+    icon: Eye,
+    gradient: 'from-accent-500 to-purple-500',
+    href: '/solutions/vision-ai',
+    stats: {
+      accuracy: '99.8%',
+      processing: 'Instant',
+    },
+  },
+]
 
 export default function Solutions() {
-  const solutions = [
-    {
-      icon: Phone,
-      title: 'Agent Call Flow System',
-      description:
-        'A smart voice agent that handles customer queries, collects key details, guides callers through services, and transfers them to specialists when needed.',
-      whatItDoes: [
-        'Handles customer calls automatically',
-        'Collects names, emails, and details accurately',
-        'Guides callers through service options',
-        'Responds naturally based on the caller’s last message',
-        'Transfers calls to specialists when needed',
-      ],
-      whyBest: [
-        'Reduces workload on human agents',
-        'Provides consistent, professional responses',
-        'Improves customer experience and call efficiency',
-        'Scales easily with growing call volume',
-      ],
-      color: 'primary',
-    },
-    {
-      icon: Headphones,
-      title: 'Lead Qualification',
-      description:
-        'An intelligent voice agent that qualifies customers and captures key details to generate high-quality leads for Insurance, Mortgage, and Real Estate.',
-      whatItDoes: [
-        'Talks to customers in a human-like voice',
-        'Identifies their interest (Insurance / Mortgage / Real Estate)',
-        'Asks short, relevant qualification questions',
-        'Collects key details like budget, requirements, and email',
-        'Sends proposals and sets follow-up calls automatically',
-      ],
-      whyBest: [
-        'Automates customer calls with human-like clarity',
-        'Reduces manual effort and improves lead quality',
-        'Increases conversions with structured, consistent conversations',
-        'Works 24/7 and scales instantly',
-      ],
-      color: 'accent',
-    },
-    {
-      icon: Bot,
-      title: 'Hotel Maintenance Assistant',
-      description:
-        'A subscription-based AI assistant that automates hotel maintenance requests, reduces staff workload, and delivers fast, human-like multilingual support.',
-      whatItDoes: [
-        'Greets guests and handles maintenance issues',
-        'Confirms problems and logs service requests',
-        'Notifies technicians instantly',
-        'Supports multilingual conversations',
-        'Maintains a calm, friendly, professional tone',
-      ],
-      whyBest: [
-        'Cuts operational costs',
-        'Boosts guest satisfaction',
-        'Ensures faster issue resolution',
-        'Works 24/7 with consistent quality',
-      ],
-      color: 'primary',
-    },
-    {
-      icon: MessageSquare,
-      title: 'Dental AI Receptionist',
-      description:
-        'Your always-available AI receptionist for dental practices — never misses a call, never keeps anyone waiting.',
-      whatItDoes: [
-        'Handles new patient inquiries',
-        'Books appointments with real-time availability',
-        'Manages reschedules and cancellations',
-        'Performs emergency triage and transfers to on-call dentists',
-        'Supports post-appointment follow-ups',
-      ],
-      whyBest: [
-        'Cuts operational and front-desk costs',
-        'Improves patient satisfaction and experience',
-        'Ensures faster response and reduced wait times',
-        'Works 24/7 with consistent, professional service',
-      ],
-      color: 'accent',
-    },
-  ]
-
-  const capabilities = [
-    { icon: Clock, text: '24/7 Availability' },
-    { icon: Shield, text: 'Enterprise Security' },
-    { icon: Bot, text: 'Multi-Channel Support' },
-  ]
-
   return (
-    <section id="solutions" className="py-20 bg-gradient-to-br from-gray-50 to-primary-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Voice AI <span className="gradient-text-blue">Solutions</span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive voice AI agent solutions designed to transform how your business communicates and automates operations.
-            </p>
-          </motion.div>
+    <section
+      id="solutions"
+      className="py-20 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950"
+    >
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-5xl font-bold text-white mb-4">
+            Our AI{' '}
+            <span className="bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
+              Solutions
+            </span>
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Purpose-built AI agents designed to automate critical business
+            workflows.
+          </p>
+        </motion.div>
 
-          {/* Solutions Grid */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            {solutions.map((solution, index) => {
-              const Icon = solution.icon
-              const isPrimary = solution.color === 'primary'
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border-2 ${
-                    isPrimary ? 'border-primary-100' : 'border-accent-100'
-                  } group`}
-                >
-                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${
-                    isPrimary ? 'bg-primary-100 group-hover:bg-primary-200' : 'bg-accent-100 group-hover:bg-accent-200'
-                  } transition-colors`}>
-                    <Icon className={`w-8 h-8 ${
-                      isPrimary ? 'text-primary-600' : 'text-accent-600'
-                    }`} />
+        {/* MAIN SOLUTIONS GRID */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-24">
+          {solutions.map((solution, index) => {
+            const Icon = solution.icon
+            return (
+              <motion.div
+                key={solution.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                className="relative group"
+              >
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r opacity-0 group-hover:opacity-100 blur-xl transition-all duration-300" />
+                <div className="relative bg-slate-800/60 border border-white/10 rounded-2xl p-8">
+                  <div
+                    className={`w-16 h-16 rounded-xl bg-gradient-to-r ${solution.gradient} flex items-center justify-center mb-6`}
+                  >
+                    <Icon className="text-white w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{solution.title}</h3>
-                  <p className="text-gray-600 mb-6">{solution.description}</p>
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
-                        What It Does
-                      </h4>
-                      <ul className="space-y-1.5">
-                        {solution.whatItDoes.map((item, idx) => (
-                          <li key={idx} className="flex items-start space-x-2 text-gray-700 text-sm">
-                            <div
-                              className={`mt-1 w-1.5 h-1.5 rounded-full ${
-                                isPrimary ? 'bg-primary-600' : 'bg-accent-600'
-                              }`}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
-                        Why It Is the Best Investment
-                      </h4>
-                      <ul className="space-y-1.5">
-                        {solution.whyBest.map((item, idx) => (
-                          <li key={idx} className="flex items-start space-x-2 text-gray-700 text-sm">
-                            <div
-                              className={`mt-1 w-1.5 h-1.5 rounded-full ${
-                                isPrimary ? 'bg-primary-600' : 'bg-accent-600'
-                              }`}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </div>
 
-          {/* Capabilities */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white rounded-2xl p-8 shadow-lg"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Key Capabilities</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              {capabilities.map((capability, index) => {
-                const Icon = capability.icon
-                return (
-                  <div key={index} className="text-center">
-                    <div className="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-8 h-8 text-primary-600" />
-                    </div>
-                    <p className="text-gray-700 font-medium">{capability.text}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </motion.div>
+                  <h3 className="text-3xl font-bold text-white mb-2">
+                    {solution.title}
+                  </h3>
+                  <p className="text-gray-400 mb-4">{solution.shortDesc}</p>
+                  <p className="text-gray-300 mb-6">
+                    {solution.description}
+                  </p>
+
+                  <ul className="space-y-2 mb-6">
+                    {solution.features.map((f, i) => (
+                      <li key={i} className="text-gray-300 text-sm">
+                        • {f}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href={solution.href}
+                    className={`inline-flex items-center gap-2 bg-gradient-to-r ${solution.gradient} px-6 py-3 rounded-lg text-white font-semibold`}
+                  >
+                    Learn More <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+
+        {/* VOICE AI USE CASES */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {voiceUseCases.map((useCase, i) => {
+            const Icon = useCase.icon
+            return (
+              <div
+                key={i}
+                className="bg-slate-800/50 border border-white/10 rounded-xl p-6"
+              >
+                <Icon className="text-primary-400 mb-4" />
+                <h4 className="text-xl font-bold text-white mb-2">
+                  {useCase.title}
+                </h4>
+                <p className="text-gray-400 mb-4">{useCase.description}</p>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  {useCase.whatItDoes.map((item, idx) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* CAPABILITIES */}
+        <div className="grid md:grid-cols-3 gap-6 mt-20 pt-20 border-t border-white/10">
+          {[
+            { icon: Zap, text: 'Lightning Fast' },
+            { icon: Shield, text: 'Enterprise Security' },
+            { icon: Clock, text: '24/7 Availability' },
+          ].map((cap, i) => {
+            const Icon = cap.icon
+            return (
+              <div key={i} className="flex items-center gap-4">
+                <Icon className="text-primary-400" />
+                <span className="text-white font-semibold">{cap.text}</span>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
-

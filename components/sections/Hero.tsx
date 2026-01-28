@@ -1,17 +1,26 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mic, ArrowRight, Play } from 'lucide-react'
+import { Bot, Zap, ArrowRight, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-20">
-      {/* Animated Background Elements */}
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-20">
+      {/* Animated 3D Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-float" />
-        <div className="absolute top-40 right-10 w-72 h-72 bg-accent-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-float" style={{ animationDelay: '2s' }} />
-        <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-float" style={{ animationDelay: '4s' }} />
+        {/* Animated gradient orbs */}
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-600/20 rounded-full mix-blend-screen filter blur-3xl opacity-40 animate-float" />
+        <div className="absolute top-1/3 right-0 w-96 h-96 bg-accent-600/20 rounded-full mix-blend-screen filter blur-3xl opacity-40 animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-primary-600/10 rounded-full mix-blend-screen filter blur-3xl opacity-40 animate-float" style={{ animationDelay: '4s' }} />
+        
+        {/* Grid background */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'linear-gradient(0deg, transparent 24%, rgba(100, 150, 255, 0.05) 25%, rgba(100, 150, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(100, 150, 255, 0.05) 75%, rgba(100, 150, 255, 0.05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(100, 150, 255, 0.05) 25%, rgba(100, 150, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(100, 150, 255, 0.05) 75%, rgba(100, 150, 255, 0.05) 76%, transparent 77%, transparent)',
+            backgroundSize: '50px 50px'
+          }} />
+        </div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -21,10 +30,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg mb-8"
+            className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg mb-8 border border-white/20"
           >
-            <Mic className="w-4 h-4 text-primary-600" />
-            <span className="text-sm font-medium text-gray-700">Voice AI Innovation Lab</span>
+            <Lightbulb className="w-4 h-4 text-primary-400" />
+            <span className="text-sm font-medium text-white">AI-Enabled Transformation</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -32,10 +41,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6"
+            className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-white"
           >
-            <span className="block text-gray-900">Voice AI That</span>
-            <span className="block gradient-text-blue mt-2">Transforms Business</span>
+            <span className="block">Transform Your Business</span>
+            <span className="block mt-2">
+              <span className="bg-gradient-to-r from-primary-400 via-blue-400 to-accent-400 bg-clip-text text-transparent">
+                With AI Innovation
+              </span>
+            </span>
           </motion.h1>
 
           {/* Subheading */}
@@ -43,9 +56,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto"
+            className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto"
           >
-            Building intelligent voice AI agents that understand, respond, and automate—turning conversations into competitive advantage.
+            Kodryx AI Innovation Lab helps enterprises automate their workforce, unlock AI potential, and master intelligent solutions for the modern era.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -56,16 +69,18 @@ export default function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
           >
             <Link
-              href="#contact"
-              className="group bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-700 transition-all shadow-lg hover:shadow-xl flex items-center space-x-2"
+              href="#solutions"
+              className="group bg-gradient-to-r from-primary-500 to-blue-500 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-2xl transition-all shadow-lg flex items-center space-x-2"
             >
-              <span>Get Started</span>
+              <span>Explore Solutions</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
-            <button className="group bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl flex items-center space-x-2 border-2 border-gray-200">
-              <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              <span>Watch Demo</span>
-            </button>
+            <Link
+              href="#contact"
+              className="group bg-white/10 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/20 transition-all shadow-lg border border-white/20 flex items-center space-x-2"
+            >
+              <span>Contact Us</span>
+            </Link>
           </motion.div>
 
           {/* Stats */}
@@ -76,16 +91,16 @@ export default function Hero() {
             className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16"
           >
             {[
-              { value: '60+', label: 'Voice AI Agents Deployed' },
+              { value: '2', label: 'Innovative AI Solutions' },
               { value: '10+', label: 'Enterprise Clients' },
-              { value: '99.9%', label: 'Up 99.9% of the time' },
+              { value: '24/7', label: 'AI Automation Support' },
             ].map((stat, index) => (
               <div
                 key={index}
-                className="bg-white/60 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-white/20"
+                className="bg-white/5 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-white/10 hover:bg-white/10 transition-colors"
               >
-                <div className="text-3xl font-bold gradient-text-blue mb-2">{stat.value}</div>
-                <div className="text-gray-600 text-sm">{stat.label}</div>
+                <div className="text-3xl font-bold bg-gradient-to-r from-primary-400 to-blue-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
+                <div className="text-gray-300 text-sm">{stat.label}</div>
               </div>
             ))}
           </motion.div>
